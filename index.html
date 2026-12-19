@@ -54,36 +54,44 @@
 .logo img { display: block; height: 46px; width: auto; }
 
   /* ---- шапка ---- */
-  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4); padding: var(--v-3) var(--v-gutter);
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4); padding: .8rem var(--v-gutter);
+    background: linear-gradient(180deg, rgb(16 10 36 / .86), rgb(16 10 36 / .55)); border-bottom: 1px solid rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
-  .bar.is-scrolled { background: rgb(250 248 255 / .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--v-hair); }
+  .bar .logo { padding: .35rem .65rem; border-radius: 14px; background: rgb(255 255 255 / .96); box-shadow: 0 8px 30px rgb(0 0 0 / .18); }
+  .bar.is-scrolled { background: rgb(16 10 36 / .94); box-shadow: 0 10px 36px rgb(10 5 25 / .24); }
   .bar nav { display: flex; align-items: center; gap: var(--v-6); }
-  .bar nav a:not(.v-btn) { text-decoration: none; font-size: var(--v-t-sm); font-weight: 500; color: var(--v-ink-soft); min-height: 44px; display: inline-flex; align-items: center; }
-  .bar nav a:not(.v-btn):hover { color: var(--v-accent); }
+  .bar nav a:not(.v-btn) { text-decoration: none; font-size: var(--v-t-sm); font-weight: 600; color: rgb(255 255 255 / .8); min-height: 44px; display: inline-flex; align-items: center; }
+  .bar nav a:not(.v-btn):hover { color: #fff; }
+  .bar nav .v-btn { background: #d9ff68 !important; color: #18102f !important; box-shadow: none; }
   @media (max-width: 900px) { .bar nav a:not(.v-btn) { display: none; } }
   @media (max-width: 600px) { .bar .v-btn { padding: 0 1.1em; min-height: 44px; font-size: .9rem; } }
 
   /* ---- 1. первый экран ---- */
-  .hero { position: relative; overflow: hidden; padding: clamp(7rem, 16vh, 10rem) 0 var(--v-8); }
+  .hero { position: relative; overflow: hidden; min-height: 100svh; padding: clamp(8rem, 17vh, 11rem) 0 clamp(3rem, 7vw, 5.5rem); color: #fff; background: #120b2b linear-gradient(145deg, #120b2b 0%, #211047 56%, #35105b 100%); }
   .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 60rem; height: 60rem; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgb(192 38 211 / .12), rgb(109 40 217 / .08) 45%, transparent 70%); }
+    background: radial-gradient(closest-side, rgb(217 255 104 / .18), rgb(192 38 211 / .13) 42%, transparent 72%); }
   .hero::after { content: ""; position: absolute; left: -15rem; top: 30%; width: 40rem; height: 40rem; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(closest-side, rgb(109 40 217 / .07), transparent 70%); }
+    background: radial-gradient(closest-side, rgb(124 58 237 / .28), transparent 68%); }
   .hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--v-8); align-items: center; }
-  .hero h1 { font-size: clamp(2.3rem, 1rem + 3.6vw, 4.3rem); line-height: 1.04; margin-top: var(--v-5); }
-  .hero .v-lede { margin-top: var(--v-5); color: var(--v-ink-soft); max-width: 40ch; font-size: var(--v-t-lg); }
+  .hero h1 { font-size: clamp(2.55rem, 1rem + 4.4vw, 5.35rem); line-height: .98; margin-top: var(--v-5); letter-spacing: -.045em; }
+  .hero .grad-text { background: none; color: #d9ff68; }
+  .hero .pill { background: rgb(255 255 255 / .1); color: #fff; border: 1px solid rgb(255 255 255 / .18); }
+  .hero .pill i { background: #d9ff68; box-shadow: 0 0 18px rgb(217 255 104 / .7); }
+  .hero .v-lede { margin-top: var(--v-5); color: rgb(255 255 255 / .72); max-width: 42ch; font-size: var(--v-t-lg); }
   .hero__cta { display: flex; flex-wrap: wrap; gap: var(--v-3) var(--v-4); margin-top: var(--v-6); }
-  .stats { display: flex; flex-wrap: wrap; gap: var(--v-4) var(--v-8); margin-top: var(--v-7); }
-  .stats b { display: block; font-family: var(--v-font-display); font-size: var(--v-t-2xl); line-height: 1; font-weight: 600; }
-  .stats > div > span { display: block; margin-top: .4rem; font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 12ch; }
+  .hero .hero__cta .v-btn:not(.v-btn--ghost) { background: #d9ff68; color: #18102f; }
+  .hero .hero__cta .v-btn--ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .35); }
+  .hero .hero__cta .v-btn--ghost:hover { background: rgb(255 255 255 / .1); }
+  .hero__services { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: var(--v-7); }
+  .hero__services span { padding: .48rem .8rem; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; color: rgb(255 255 255 / .72); font-size: var(--v-t-xs); text-transform: uppercase; letter-spacing: .08em; }
   .hero__pic { position: relative; }
-  .hero__pic figure { border-radius: calc(var(--v-radius) + 8px); overflow: hidden; box-shadow: var(--v-e2); aspect-ratio: 16 / 11; background: #efe7ff; transform: rotate(1.5deg); }
+  .hero__pic figure { border-radius: calc(var(--v-radius) + 12px); overflow: hidden; box-shadow: 0 32px 90px rgb(0 0 0 / .38); aspect-ratio: 16 / 11; background: #efe7ff; transform: rotate(1.5deg); border: 1px solid rgb(255 255 255 / .2); }
   .hero__pic img { width: 100%; height: 100%; object-fit: cover; }
-  .chip { position: absolute; left: -1.5rem; bottom: -1.5rem; display: flex; align-items: center; gap: .8rem; padding: .9rem 1.2rem; border-radius: 16px; background: var(--v-surface); box-shadow: var(--v-e2); }
-  .chip i { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 1.1rem; }
+  .chip { position: absolute; left: -1.5rem; bottom: -1.5rem; display: flex; align-items: center; gap: .8rem; padding: .9rem 1.2rem; border-radius: 16px; background: #fff; color: #18102f; box-shadow: 0 22px 52px rgb(0 0 0 / .28); }
+  .chip i { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #d9ff68; display: grid; place-items: center; color: #18102f; font-style: normal; font-size: 1.1rem; }
   .chip b { display: block; font-size: var(--v-t-sm); }
   .chip span { font-size: var(--v-t-xs); color: var(--v-ink-soft); }
-  .chip2 { position: absolute; right: -1rem; top: -1.2rem; padding: .6rem 1rem; border-radius: 999px; background: var(--v-surface); box-shadow: var(--v-e1); font-size: var(--v-t-xs); font-weight: 700; color: var(--v-accent); }
+  .chip2 { position: absolute; right: -1rem; top: -1.2rem; padding: .6rem 1rem; border-radius: 999px; background: #d9ff68; box-shadow: 0 15px 34px rgb(0 0 0 / .24); font-size: var(--v-t-xs); font-weight: 800; color: #18102f; }
   @media (max-width: 900px) {
     .hero { padding-top: 6.5rem; }
     .hero__grid { grid-template-columns: 1fr; gap: var(--v-7); }
@@ -152,6 +160,10 @@
   .work { position: relative; border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 4 / 3; background: #efe7ff; box-shadow: var(--v-e1); }
   .work img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--v-ease-out); }
   .work:hover img { transform: scale(1.06); }
+  .work--site { border: 1px solid rgb(109 40 217 / .16); background: #fff; }
+  .work--site::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto 0; height: 1.7rem; background: rgb(255 255 255 / .94); border-bottom: 1px solid rgb(26 21 48 / .1); }
+  .work--site::after { content: "•••"; position: absolute; z-index: 3; left: .75rem; top: .12rem; color: #a78bfa; font-size: 1rem; letter-spacing: .15em; }
+  .work--site img { padding-top: 1.7rem; }
   .work figcaption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.2rem 1.1rem; background: linear-gradient(to top, rgb(26 21 48 / .82), rgb(26 21 48 / .35) 60%, transparent); color: #fff; }
   .work figcaption span { font-size: var(--v-t-xs); font-weight: 700; letter-spacing: var(--v-track-wide); text-transform: uppercase; color: #e9d5ff; }
   .work figcaption b { display: block; margin-top: .25rem; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-base); }
@@ -246,23 +258,21 @@
     <section class="hero" id="top" data-v-act="flow" data-v-drift="#faf8ff" aria-label="КреоСтудия — творческая студия">
       <div class="v-wrap hero__grid">
         <div data-v-in data-v-stagger="80">
-          <span class="pill"><i></i>Творческая студия</span>
-          <h1 class="v-display">Создаём контент, который <span class="grad-text">работает на вас</span></h1>
-          <p class="v-lede">Сайты, статьи, презентации, посты и картинки для соцсетей, логотипы, иллюстрации и фотосессии — всё в одном месте. КреоСтудия помогает брендам выглядеть ярко и продавать больше.</p>
+          <span class="pill"><i></i>Креативная студия полного цикла</span>
+          <h1 class="v-display">Идеи превращаем в <span class="grad-text">сайты и контент</span></h1>
+          <p class="v-lede">Создаём понятные сайты, сильные тексты и запоминающиеся визуалы — от первой идеи до готовой публикации.</p>
           <div class="hero__cta">
             <a class="v-btn" href="#kontakty" data-v-magnet="0.2">Обсудить проект</a>
-            <a class="v-btn v-btn--ghost" href="#uslugi">Наши услуги</a>
+            <a class="v-btn v-btn--ghost" href="#raboty">Смотреть работы</a>
           </div>
-          <div class="stats">
-            <div><b><span data-v-count="0 75">75</span>+</b><span>выполненных проектов</span></div>
-            <div><b><span data-v-count="0 8">8</span></b><span>направлений услуг</span></div>
-            <div><b><span data-v-count="0 100">100</span>%</b><span>индивидуальный подход</span></div>
+          <div class="hero__services" aria-label="Основные направления">
+            <span>Сайты</span><span>Тексты</span><span>Дизайн</span><span>AI-визуалы</span>
           </div>
         </div>
         <div class="hero__pic" data-v-in data-v-in-self>
           <figure data-v-tilt="4"><img src="assets/hero.jpg" alt="КреоСтудия — рабочее пространство" width="1598" height="1059" fetchpriority="high"></figure>
-          <div class="chip"><i aria-hidden="true">✦</i><div><b>Креатив и качество</b><span>в каждом проекте</span></div></div>
-          <div class="chip2">8 направлений · 1 команда</div>
+          <div class="chip"><i aria-hidden="true">✦</i><div><b>От идеи до результата</b><span>в одном творческом процессе</span></div></div>
+          <div class="chip2">Работаем онлайн</div>
         </div>
       </div>
     </section>
@@ -340,6 +350,8 @@
           <p>Несколько примеров того, что мы создаём для наших клиентов.</p>
         </div>
         <div class="works" data-v-in data-v-stagger="70">
+          <figure class="work work--site"><img src="assets/site-orchideya.jpg" alt="Сайт цветочного магазина «Орхидея»" loading="lazy"><figcaption><span>Сайт · цветочный магазин</span><b>«Орхидея»</b></figcaption></figure>
+          <figure class="work work--site"><img src="assets/site-shinomontazh.jpg" alt="Сайт шиномонтажа" loading="lazy"><figcaption><span>Сайт · услуги</span><b>Шиномонтаж</b></figcaption></figure>
           <figure class="work"><img src="assets/work-syrovarnya.jpg" alt="Логотип сыроварни «Фермерские сыры»" loading="lazy"><figcaption><span>Логотип</span><b>Сыроварня «Фермерские сыры»</b></figcaption></figure>
           <figure class="work"><img src="assets/work-keycomfort.jpg" alt="Логотип KeyComfort – посуточная аренда" loading="lazy"><figcaption><span>Логотип</span><b>KeyComfort – посуточная аренда</b></figcaption></figure>
           <figure class="work"><img src="assets/work-aleks.webp" alt="Логотип «Алекс»" loading="lazy"><figcaption><span>Логотип</span><b>Логотип «Алекс»</b></figcaption></figure>
@@ -350,7 +362,7 @@
           <figure class="work"><img src="assets/photo-london.jpg" alt="Нейрофотосессия: Прогулка по Лондону" loading="lazy" style="object-position: 50% 30%"><figcaption><span>Нейрофотосессия</span><b>Прогулка по Лондону</b></figcaption></figure>
           <figure class="work"><img src="assets/photo-restoran.jpg" alt="Нейрофотосессия: Вечер в ресторане" loading="lazy" style="object-position: 50% 35%"><figcaption><span>Нейрофотосессия</span><b>Вечер в ресторане</b></figcaption></figure>
           <figure class="work"><img src="assets/photo-rycar.jpg" alt="Нейрофотосессия: Рыцарь под дождём" loading="lazy" style="object-position: 50% 30%"><figcaption><span>Нейрофотосессия</span><b>Рыцарь под дождём</b></figcaption></figure>
-          <figure class="work"><img src="assets/photo-zima.jpg" alt="Нейрофотосессия: Зимний портрет" loading="lazy" style="object-position: 50% 30%"><figcaption><span>Нейрофотосессия</span><b>Зимний портрет</b></figcaption></figure>
+          <figure class="work"><img src="assets/photo-zima-snow.jpg" alt="Нейрофотосессия: Зимний портрет" loading="lazy" style="object-position: 50% 30%"><figcaption><span>Нейрофотосессия</span><b>Зимний портрет</b></figcaption></figure>
         </div>
       </div>
     </section>
